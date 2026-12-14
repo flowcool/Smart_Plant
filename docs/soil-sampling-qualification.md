@@ -2,7 +2,9 @@
 
 ## Decision
 
-Keep the existing 3-second interval until a separately authorized bench comparison measures the analog signal. The current evidence does not establish that this interval is required. It also does not establish that 100-200 ms gives equivalent noise rejection.
+Update 2026-12-14: the bench below was not run. A field check replaced it. The fleet moved to 200 ms in November 2026 (`infra-wbkqz`): on 8 devices the soil value stayed within 0.05 V of the previous wake (soil percentage proxy, about 0.014 V per point) and the hourly cadence was unchanged. `infra-3rr.88` moves to 50 ms with the same field gate on one canary before the fleet. The analysis below is kept as the original offline record.
+
+Original decision: keep the existing 3-second interval until a separately authorized bench comparison measures the analog signal. The current evidence does not establish that this interval is required. It also does not establish that 100-200 ms gives equivalent noise rejection.
 
 This is an offline qualification. It changes no firmware, calibration, MQTT value or production device. The source review request is [upstream PR #29](https://github.com/JGAguado/Smart_Plant/pull/29#pullrequestreview-5584638551).
 

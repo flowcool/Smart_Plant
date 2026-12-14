@@ -153,13 +153,13 @@ int main(int argc, char **argv) {
             with self.subTest(invalid=invalid):
                 self.assertEqual(self.process([invalid] * 5), [])
 
-    def test_calibration_and_three_second_cadence_are_preserved(self):
+    def test_calibration_and_soil_cadence_are_preserved(self):
         # Fork fleet default: shared immersion calibration (the upstream default is 1.25).
         self.assertEqual(self.config["substitutions"]["soil_v_wet"], "1.36")
         self.assertEqual(self.config["substitutions"]["soil_v_dry"], "2.8")
         acquire = next(s for s in self.config["script"] if s["id"] == "acquire_normal")
         repeat = next(action["repeat"] for action in acquire["then"] if "repeat" in action)
-        self.assertEqual(repeat, {"count": 5, "then": [{"component.update": "soil_voltage"}, {"delay": "200ms"}]})
+        self.assertEqual(repeat, {"count": 5, "then": [{"component.update": "soil_voltage"}, {"delay": "50ms"}]})
 
 
 if __name__ == "__main__":
