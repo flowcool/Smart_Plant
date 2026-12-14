@@ -282,6 +282,8 @@ sensor:
       unit_of_measurement: "%"
       name: "Battery"
       accuracy_decimals: 0
+      # Keep force_update: each wake must publish the battery even when unchanged;
+      # esphome_fleet_update.py wakes detects wakes from these recorder rows.
       force_update: true
 
   - platform: aht10
@@ -576,7 +578,9 @@ script:
           count: 5
           then:
             - component.update: soil_voltage
-            - delay: 200ms
+            # The probe is powered (exc) seconds earlier; spacing only decorrelates
+            # samples for the median. 200 ms field-validated (infra-wbkqz).
+            - delay: 50ms
       - wait_until:
           condition:
             lambda: 'return id(soil).has_state() && std::isfinite(id(soil).state);'
