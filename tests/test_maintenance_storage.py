@@ -391,6 +391,8 @@ class MaintenanceStorageTests(unittest.TestCase):
             self.assertEqual(switch["qos"], 1)
             self.assertTrue(switch["retain"] and switch["command_retain"])
             self.assertIn("/cmd/", switch["command_topic"])
+            # Settings, not room switches: area/device actions must not toggle them.
+            self.assertEqual(switch["entity_category"], "config")
         for sensor in mqtt["text_sensor"]:
             self.assertEqual(sensor["qos"], 1)
             self.assertTrue(sensor["retain"])

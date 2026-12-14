@@ -149,6 +149,7 @@ switch:
     id: maintenance_control
     name: "Maintenance"
     icon: "mdi:wrench-cog"
+    entity_category: config
     optimistic: true
     command_topic: !lambda 'return id(mqtt_client).get_topic_prefix() + "/cmd/maintenance";'
     command_retain: true
@@ -189,6 +190,7 @@ switch:
     id: storage_control
     name: "Storage Mode"
     icon: "mdi:archive-outline"
+    entity_category: config
     optimistic: true
     command_topic: !lambda 'return id(mqtt_client).get_topic_prefix() + "/cmd/storage_mode";'
     command_retain: true
