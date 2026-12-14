@@ -16,6 +16,8 @@ substitutions:
   configured_name: "lemon-tree"
   # Runtime node/hostname becomes <configured_name>-<mac6>.
   name_add_mac_suffix: "true"
+  # CLI/dashboard OTA and log target; must match wifi.manual_ip below.
+  use_address: "192.168.1.100"
 
   # Human and botanical identity. display_name is the single human source: the
   # core package feeds it to esphome.friendly_name, device_comment and special

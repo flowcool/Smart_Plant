@@ -64,7 +64,8 @@ substitutions:
   mqtt_username: ""
   mqtt_password: ""
   # Address used by ESPHome CLI/dashboard for OTA and log connections.
-  # Default: device hostname via mDNS. Set to static IP for reliability.
+  # Default: bare device_name (no .local, no MAC suffix). Set it to the static
+  # IP (or the resolvable hostname) of the device.
   use_address: "${device_name}"
 
   # Static plant illustration only. Text and gauges are drawn by ESPHome.
@@ -219,10 +220,14 @@ font:
     id: font_title
     size: 20
     glyphsets: [GF_Latin_Core]
+    # Audiowide lacks some GF_Latin_Core glyphs (not used by FR labels).
+    ignore_missing_glyphs: true
   - file: "gfonts://Audiowide"
     id: font_subtitle
     size: 15
     glyphsets: [GF_Latin_Core]
+    # Audiowide lacks some GF_Latin_Core glyphs (not used by FR labels).
+    ignore_missing_glyphs: true
   - file: "gfonts://Audiowide"
     id: font_parameters
     size: 15
@@ -345,6 +350,9 @@ sensor:
     source_id: soil_voltage
     name: "Soil Moisture"
     id: soil
+    # copy inherits entity_category from soil_voltage (diagnostic); the
+    # moisture reading is a primary plant measurement.
+    entity_category: ""
     icon: "mdi:cup-water"
     device_class: moisture
     unit_of_measurement: "%"
@@ -496,26 +504,27 @@ display:
 
       - id: page_maintenance
         lambda: |-
-          it.printf(148, 8, id(font_subtitle), TextAlign::TOP_CENTER, "${display_name}");
-          it.printf(148, 38, id(font_title), TextAlign::TOP_CENTER, "MAINTENANCE");
+          // epaper_spi draws COLOR_ON light: print dark text explicitly.
+          it.printf(148, 8, id(font_subtitle), COLOR_OFF, TextAlign::TOP_CENTER, "${display_name}");
+          it.printf(148, 38, id(font_title), COLOR_OFF, TextAlign::TOP_CENTER, "MAINTENANCE");
           if (id(maintenance_end_hour) >= 0) {
-            it.printf(148, 82, id(font_title), TextAlign::TOP_CENTER, "ENDS AT %02d:%02d",
+            it.printf(148, 82, id(font_title), COLOR_OFF, TextAlign::TOP_CENTER, "ENDS AT %02d:%02d",
                       id(maintenance_end_hour), id(maintenance_end_minute));
           } else {
-            it.printf(148, 82, id(font_title), TextAlign::TOP_CENTER,
+            it.printf(148, 82, id(font_title), COLOR_OFF, TextAlign::TOP_CENTER,
                       "ENDS IN ${maintenance_timeout_minutes} MIN");
           }
 
       - id: page_storage
         lambda: |-
-          it.printf(148, 4, id(font_subtitle), TextAlign::TOP_CENTER, "${display_name}");
-          it.printf(148, 31, id(font_title), TextAlign::TOP_CENTER, "STORAGE MODE");
-          it.printf(148, 68, id(font_subtitle), TextAlign::TOP_CENTER, "DAILY CHECK");
+          it.printf(148, 4, id(font_subtitle), COLOR_OFF, TextAlign::TOP_CENTER, "${display_name}");
+          it.printf(148, 31, id(font_title), COLOR_OFF, TextAlign::TOP_CENTER, "STORAGE MODE");
+          it.printf(148, 68, id(font_subtitle), COLOR_OFF, TextAlign::TOP_CENTER, "DAILY CHECK");
           if (id(batpercent).has_state() && std::isfinite(id(batpercent).state)) {
-            it.printf(148, 91, id(font_title), TextAlign::TOP_CENTER,
+            it.printf(148, 91, id(font_title), COLOR_OFF, TextAlign::TOP_CENTER,
                       "BATTERY %.0f%%", id(batpercent).state);
           } else {
-            it.printf(148, 91, id(font_title), TextAlign::TOP_CENTER, "BATTERY --%%");
+            it.printf(148, 91, id(font_title), COLOR_OFF, TextAlign::TOP_CENTER, "BATTERY --%%");
           }
 
       # Critical protection is transport-independent and takes precedence over
