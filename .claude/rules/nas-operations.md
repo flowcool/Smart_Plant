@@ -21,4 +21,4 @@
   `>=2026.8.0`; `infra-3rr.47` retired it, restored by the upstream sync
   `infra-3rr.78`).
 - OTA detection: `nc -z -w1 <ip> 3232` — ICMP ping is unreliable on ESP32.
-- Flash: `docker exec esphome esphome upload /config/<device>.yaml --device <ip>`
+- Flash: `docker exec u-home-automation-esphome esphome upload /config/<device>.yaml --device <ip>`
