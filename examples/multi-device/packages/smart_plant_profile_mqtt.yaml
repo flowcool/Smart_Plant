@@ -95,6 +95,7 @@ mqtt:
   discovery_object_id_generator: device_name
   birth_message:    # disabled — prevents HA marking device offline during sleep
   will_message:
+  shutdown_message: # disabled — default publishes retained "offline" at every sleep
   log_topic:        # disabled — saves bandwidth on wake
 
 # Native API — dashboard metadata only (see note above). reboot_timeout: 0s so a

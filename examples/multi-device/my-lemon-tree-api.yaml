@@ -16,6 +16,8 @@ substitutions:
   configured_name: "lemon-tree-api"
   # Runtime node/hostname becomes <configured_name>-<mac6>.
   name_add_mac_suffix: "true"
+  # CLI/dashboard OTA and log target; must match wifi.manual_ip below.
+  use_address: "192.168.1.101"
   # Full human name: HA device label, diagnostic comment and special pages.
   display_name: "Lemon Tree"
   # Optional short normal-page title. HA keeps display_name. See NAMING.md.
