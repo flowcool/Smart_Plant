@@ -111,6 +111,8 @@ api:
 ota:
   - platform: esphome
     password: "${ota_password}"
+    encryption:
+      allow_plaintext_upload: true
     # on_end runs only after the image has been transferred successfully and
     # immediately before the OTA reboot. Clear the one-shot retained request so
     # the new firmware performs a normal measurement/display/sleep cycle.
